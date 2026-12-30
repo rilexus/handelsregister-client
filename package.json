@@ -37,7 +37,7 @@
     "release": "node scripts/release.js"
   },
   "dependencies": {
-    "@rilexus/browser": "github:rilexus/browser#v0.6.0",
+    "@rilexus/browser": "github:rilexus/browser#v0.7.0",
     "@xmldom/xmldom": "^0.9.12",
     "zod": "^4.6.7"
   },
