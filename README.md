@@ -15,7 +15,7 @@ The package installs from GitHub and builds itself during the installation. It n
 With npm:
 
 ```sh
-npm install github:rilexus/handelsregister-client
+npm install github:rilexus/handelsregister-client#v0.1.0
 ```
 
 With pnpm, first allow the package and `@rilexus/browser` to run their builds in your project's `package.json`:
@@ -31,7 +31,7 @@ With pnpm, first allow the package and `@rilexus/browser` to run their builds in
 Then install it:
 
 ```sh
-pnpm add github:rilexus/handelsregister-client
+pnpm add github:rilexus/handelsregister-client#v0.1.0
 ```
 
 ## Usage
