@@ -1,7 +1,20 @@
 // Runs one flow and prints its result as JSON. For the commands, see the scripts in package.json.
-import { downloadDocuments, FlowError, openBrowser, openHeadlessBrowser, search } from "./index.js";
+import {
+  downloadDocuments,
+  downloadFiledDocuments,
+  FlowError,
+  listFiledDocuments,
+  openBrowser,
+  openHeadlessBrowser,
+  search,
+} from "./index.js";
 
-const flows = { search, download: downloadDocuments };
+const flows = {
+  search,
+  download: downloadDocuments,
+  "list-dk": listFiledDocuments,
+  "download-dk": downloadFiledDocuments,
+};
 
 const [command = "", json] = process.argv.slice(2);
 if (!Object.hasOwn(flows, command) || !json) {

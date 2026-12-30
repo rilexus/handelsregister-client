@@ -91,6 +91,35 @@ Roles and legal forms have a `code` and a `label`. Register entries have a `type
 
 To read a file that you already have, call `readStructuredContent(path)`, or `parseStructuredContent(xml)` for its text. The data includes names and birth dates, so follow data protection law when you store or share it.
 
+## Filed documents (DK)
+
+The document view (DK) holds what was filed for an entry, such as articles of association, shareholder lists, and applications. `listFiledDocuments` lists the documents, and `downloadFiledDocuments` downloads the ones that you pick:
+
+```ts
+const entry = {
+  court: "Berlin (Charlottenburg)",
+  registerType: "HRB",
+  registerNumber: "108908",
+} as const;
+
+const { documents, closedFolders } = await listFiledDocuments(page, {
+  ...entry,
+  folder: ["Dokumente zur Registernummer", "Liste der Gesellschafter"],
+});
+const { files } = await downloadFiledDocuments(page, {
+  ...entry,
+  documents: documents.slice(0, 1),
+  directory: "downloads",
+});
+```
+
+From the command line, use `pnpm run list:dk` and `pnpm run download:dk` with the same input as JSON.
+
+- **`folder` limits the list.** The portal loads each folder with a separate request, so a full list can take half a minute or more. The default is `["Dokumente zur Registernummer"]`, with all folders in it. An empty list also opens the folders with documents from other registers.
+- **`closedFolders` holds the paths of the folders that the flow didn't open.** It skips **Anzeige nach Eintragung** and **Anzeige nach Eingang**, which show the same documents in another order. To list one of them, pass its path as `folder`.
+- **`occurrence` tells apart documents with the same title in the same folder.** It depends on their order on the portal, so list the documents again if your list is old.
+- **Files keep their original format**, such as PDF. If the portal offers only a ZIP file, you get that.
+
 ## Errors
 
 A flow that fails throws a `FlowError`. If the portal rejects the search, its `cause` is a `SearchError` with the portal's message. If the portal shows an error instead of a file, it's a `DownloadError`.

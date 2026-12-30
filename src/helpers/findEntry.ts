@@ -1,4 +1,4 @@
-import type { Company } from "../search/index.js";
+import type { Company } from "../flows/search/index.js";
 
 export interface RegisterEntry {
   court: string;

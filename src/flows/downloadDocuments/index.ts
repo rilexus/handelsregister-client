@@ -1,6 +1,6 @@
+export { DownloadError } from "../../helpers/entry.js";
 export {
   DOCUMENT_CODES,
-  DownloadError,
   type DownloadInput,
   type DownloadResult,
   downloadDocuments,

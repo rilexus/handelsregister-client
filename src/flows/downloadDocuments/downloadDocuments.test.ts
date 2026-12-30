@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { findEntry } from "../../helpers/findEntry.js";
 import type { Company } from "../search/index.js";
 import { downloadInput, readStructuredContent } from "./downloadDocuments.js";
-import { findEntry } from "./findEntry.js";
 
 const entry = { court: "Berlin (Charlottenburg)", registerType: "HRB", registerNumber: "44343" };
 const company = (fields: Partial<Company>): Company => ({

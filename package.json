@@ -27,6 +27,8 @@
     "prepare": "npm run build",
     "search": "pnpm --silent build && node dist/cli.js search",
     "download": "pnpm --silent build && node dist/cli.js download",
+    "list:dk": "pnpm --silent build && node dist/cli.js list-dk",
+    "download:dk": "pnpm --silent build && node dist/cli.js download-dk",
     "typecheck": "tsc",
     "test": "vitest run",
     "lint": "biome check .",
