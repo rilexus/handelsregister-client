@@ -154,6 +154,26 @@ A flow that fails throws a `FlowError`. If the portal rejects the search, its `c
 
 `pnpm check` runs lint, the type check, and the tests. The tests don't open the portal.
 
+## Release a new version
+
+Versions follow [semantic versioning](https://semver.org). Choose the part of the version to increase by what changed for people who use the package:
+
+| Part    | Use it for                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------ |
+| `patch` | Fixes that don't change the input or the output, such as after the portal changes a page.  |
+| `minor` | New flows, options, or output fields. Before version 1.0.0, also breaking changes.         |
+| `major` | Breaking changes, such as a renamed or removed field. From 0.x, it releases version 1.0.0. |
+
+Commit your changes on `main`, then run the command with that part:
+
+```sh
+pnpm release patch # Or minor, or major.
+```
+
+The command stops if you have uncommitted changes, if `origin/main` has commits that you don't have, or if `pnpm check` fails. Otherwise, it updates the version in `package.json` and in the install instructions of this README, commits the changes, adds a tag such as `v0.1.1`, and pushes the commit and the tag to GitHub.
+
+Projects that pin a version keep it until you change the tag in their `package.json`.
+
 ## License
 
 [MIT](LICENSE)
