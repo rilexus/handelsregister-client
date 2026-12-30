@@ -98,3 +98,7 @@ A flow that fails throws a `FlowError`. If the portal rejects the search, its `c
 ## Develop
 
 `pnpm check` runs lint, the type check, and the tests. The tests don't open the portal.
+
+## License
+
+[MIT](LICENSE)
