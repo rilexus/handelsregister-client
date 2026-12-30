@@ -8,19 +8,33 @@ It uses [`@rilexus/browser`](https://github.com/rilexus/browser) to control Chro
 
 The portal's terms of use reportedly allow at most 60 retrievals per hour, and prohibit systematic retrieval to build a copy of the register. The client doesn't enforce a limit, so space out your searches. Check the current terms on the portal before you automate anything.
 
-## Usage
+## Install
 
-You need Node.js 22.12 or later, pnpm, and Google Chrome.
+The package installs from GitHub and builds itself during the installation. It needs Node.js 22.12 or later, and Google Chrome.
+
+With npm:
 
 ```sh
-pnpm install
-pnpm run search '{"keywords":"GASAG AG","registerType":"HRB"}'
-pnpm run download '{"court":"Berlin (Charlottenburg)","registerType":"HRB","registerNumber":"44343","directory":"downloads"}'
+npm install github:rilexus/handelsregister-client
 ```
 
-Include `run`, because `pnpm search` searches the npm registry instead. The results go to stdout as JSON, and the progress goes to stderr. To run without a window, set `HEADLESS=1`. Run one headless command at a time, because the first one to finish quits Chrome for the others.
+With pnpm, first allow the package and `@rilexus/browser` to run their builds in your project's `package.json`:
 
-In code:
+```json
+{
+  "pnpm": {
+    "onlyBuiltDependencies": ["@rilexus/browser", "handelsregister-client"]
+  }
+}
+```
+
+Then install it:
+
+```sh
+pnpm add github:rilexus/handelsregister-client
+```
+
+## Usage
 
 ```ts
 import { openBrowser, search } from "handelsregister-client";
@@ -33,6 +47,18 @@ for (const { name, registration, seat } of companies) console.log(name, registra
 
 await browser.close(); // Disconnects. Chrome and the tab stay open.
 ```
+
+From the command line, clone this repository, and pass the same input as JSON. This needs pnpm:
+
+```sh
+git clone https://github.com/rilexus/handelsregister-client.git
+cd handelsregister-client
+pnpm install
+pnpm run search '{"keywords":"GASAG AG","registerType":"HRB"}'
+pnpm run download '{"court":"Berlin (Charlottenburg)","registerType":"HRB","registerNumber":"44343","directory":"downloads"}'
+```
+
+Include `run`, because `pnpm search` searches the npm registry instead. The results go to stdout as JSON, and the progress goes to stderr. To run without a window, set `HEADLESS=1`. Run one headless command at a time, because the first one to finish quits Chrome for the others.
 
 ## Search
 
